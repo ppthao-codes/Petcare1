@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tin Tức & Cẩm Nang Thú Cưng - PetCare System</title>
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../CSS/style.css">
+  <link rel="stylesheet" href="../CSS/navbar.css">
+  <link rel="stylesheet" href="../CSS/footer.css">
+  <link rel="stylesheet" href="../CSS/tintuc.css">
+  <link rel="stylesheet" href="../CSS/mobile.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-petcare">
+    <div class="container">
+      <a class="navbar-brand-petcare" href="../pages/index.html">
+        <i class="bi bi-heart-pulse-fill text-teal"></i>
+        <span>PETCARE</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#petcareNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="petcareNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link nav-link-petcare" href="../pages/index.html">Trang chủ</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-petcare" href="../GioiThieu/gioi-thieu.html">Giới thiệu</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-petcare" href="../pages/services.html">Dịch vụ</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-petcare" href="../pages/appointments.html">Đặt lịch</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-petcare" href="../pages/pets.html">Thú cưng</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-petcare" href="../pages/shop.html">Cửa hàng</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-petcare active" href="tin-tuc.html">Tin tức</a></li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-3">
+          <a href="#" id="globalSearchBtn" class="nav-icon-btn"><i class="bi bi-search"></i></a>
+          <a href="../pages/cart.html" class="nav-icon-btn"><i class="bi bi-cart3"></i><span class="badge-cart-count">0</span></a>
+          <div id="navbarUserContainer"></div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- BREADCRUMB -->
+  <div class="petcare-breadcrumb">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="../pages/index.html">Trang chủ</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Tin Tức & Cẩm Nang</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <main class="container py-4">
+    <div class="row g-4 mb-4">
+      <div class="col-md-8">
+        <h2 class="font-weight-bold mb-1">Cẩm Nang Chăm Sóc & Y Tế Thú Cưng</h2>
+        <p class="text-muted mb-0">Kiến thức dinh dưỡng, phòng bệnh và mẹo hay cho bé cưng của bạn</p>
+      </div>
+      <div class="col-md-4">
+        <div class="input-group">
+          <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+          <input type="text" id="newsSearchInput" class="form-control" placeholder="Tìm bài viết...">
+        </div>
+      </div>
+    </div>
+
+    <!-- NEWS GRID CONTAINER -->
+    <div class="row g-4" id="newsGridContainer">
+      <!-- Rendered dynamically -->
+    </div>
+  </main>
+
+  <footer class="footer-petcare">
+    <div class="container text-center">
+      <p class="mb-0">&copy; 2026 PetCare System. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../JS/storage.js"></script>
+  <script src="../JS/auth.js"></script>
+  <script src="../JS/main.js"></script>
+  <script src="../JS/navbar.js"></script>
+  <script src="../JS/search.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const container = document.getElementById('newsGridContainer');
+      const searchInput = document.getElementById('newsSearchInput');
+
+      function renderNews(query = '') {
+        let news = StorageModule.getData(STORAGE_KEYS.NEWS);
+        if (query.trim() !== '') {
+          const q = query.toLowerCase();
+          news = news.filter(n => n.title.toLowerCase().includes(q) || n.summary.toLowerCase().includes(q) || n.category.toLowerCase().includes(q));
+        }
+
+        if (news.length === 0) {
+          container.innerHTML = `<div class="col-12 text-center py-5 text-muted">Không tìm thấy bài viết nào.</div>`;
+          return;
+        }
+
+        container.innerHTML = news.map(n => `
+          <div class="col-lg-4 col-md-6">
+            <div class="news-card">
+              <img src="${n.image}" class="news-card-img" alt="${n.title}">
+              <div class="p-3 d-flex flex-column flex-fill">
+                <div class="news-meta">
+                  <span><i class="bi bi-folder2-open me-1"></i>${n.category}</span>
+                  <span><i class="bi bi-calendar3 me-1"></i>${MainModule.formatDate(n.created_at)}</span>
+                </div>
+                <h5 class="font-weight-bold mb-2 flex-fill">${n.title}</h5>
+                <p class="text-muted small">${n.summary}</p>
+                <a href="chi-tiet-tin.html?id=${n.id}" class="btn btn-outline-petcare btn-sm mt-auto align-self-start">Đọc Tiếp <i class="bi bi-arrow-right me-1"></i></a>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      renderNews();
+
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => renderNews(e.target.value));
+      }
+    });
+  </script>
+</body>
+</html>

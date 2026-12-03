@@ -1,0 +1,46 @@
+/* ============================================================
+   PETCARE PETS & HEALTH STYLESHEET REDESIGN
+   ============================================================ */
+
+.pet-info-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-bottom: 1px dashed var(--border-color);
+  font-size: 0.95rem;
+}
+
+.pet-info-item span:first-child {
+  color: var(--text-muted);
+}
+
+.pet-info-item span:last-child {
+  font-weight: 600;
+  color: var(--dark-color);
+}
+
+.pet-species-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  font-size: 0.85rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  color: var(--dark-color);
+}
+
+.health-status-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  font-weight: 700;
+}

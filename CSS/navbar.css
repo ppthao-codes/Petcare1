@@ -1,0 +1,122 @@
+/* ============================================================
+   PETCARE NAVBAR REDESIGN
+   Glassmorphism, Pill Active States, Floating Shadows
+   ============================================================ */
+
+.navbar-petcare {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  padding: 0.85rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.navbar-brand-petcare {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--primary-color) !important;
+  text-decoration: none;
+  letter-spacing: -0.03em;
+}
+
+.navbar-brand-petcare i {
+  background: var(--primary-light);
+  color: var(--primary-color);
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+}
+
+.nav-link-petcare {
+  font-family: var(--font-heading);
+  color: var(--dark-color) !important;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.55rem 1.1rem !important;
+  border-radius: var(--radius-pill);
+  transition: var(--transition);
+}
+
+.nav-link-petcare:hover,
+.nav-link-petcare.active {
+  color: var(--primary-color) !important;
+  background-color: var(--primary-light);
+}
+
+.nav-icon-btn {
+  position: relative;
+  font-size: 1.25rem;
+  color: var(--dark-color);
+  background: #f1f5f9;
+  border-radius: var(--radius-pill);
+  transition: var(--transition);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+}
+
+.nav-icon-btn:hover {
+  background-color: var(--primary-light);
+  color: var(--primary-color);
+  transform: translateY(-2px);
+}
+
+.badge-cart-count,
+.badge-notify-count {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  background: linear-gradient(135deg, #ff6b35 0%, #e8551f 100%);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-pill);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(255, 107, 53, 0.4);
+}
+
+.dropdown-user-menu {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 15px 35px -5px rgba(15, 23, 42, 0.12);
+  padding: 0.6rem;
+  min-width: 240px;
+  margin-top: 0.75rem !important;
+}
+
+.dropdown-user-menu .dropdown-item {
+  padding: 0.65rem 1.1rem;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.92rem;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  transition: var(--transition);
+}
+
+.dropdown-user-menu .dropdown-item:hover {
+  background-color: var(--primary-light);
+  color: var(--primary-dark);
+  transform: translateX(4px);
+}

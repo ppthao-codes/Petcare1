@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lịch Sử Hóa Đơn & Đơn Hàng - PetCare System</title>
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../CSS/style.css">
+  <link rel="stylesheet" href="../CSS/navbar.css">
+  <link rel="stylesheet" href="../CSS/footer.css">
+  <link rel="stylesheet" href="../CSS/mobile.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-petcare">
+    <div class="container">
+      <a class="navbar-brand-petcare" href="index.html">
+        <i class="bi bi-heart-pulse-fill text-teal"></i>
+        <span>PETCARE</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#petcareNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="petcareNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link nav-link-petcare" href="index.html">Trang chủ</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-petcare" href="../GioiThieu/gioi-thieu.html">Giới thiệu</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-petcare" href="services.html">Dịch vụ</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-petcare" href="appointments.html">Đặt lịch</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-petcare" href="pets.html">Thú cưng</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-petcare" href="shop.html">Cửa hàng</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-petcare" href="../TinTuc/tin-tuc.html">Tin tức</a></li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-3">
+          <a href="#" id="globalSearchBtn" class="nav-icon-btn"><i class="bi bi-search"></i></a>
+          <a href="cart.html" class="nav-icon-btn"><i class="bi bi-cart3"></i><span class="badge-cart-count">0</span></a>
+          <div id="navbarUserContainer"></div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- BREADCRUMB -->
+  <div class="petcare-breadcrumb">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html">Trang chủ</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Hóa Đơn & Đơn Hàng</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <main class="container py-4">
+    <div class="mb-4">
+      <h2 class="font-weight-bold mb-1">Quản Lý Hóa Đơn & Lịch Sử Đơn Hàng</h2>
+      <p class="text-muted mb-0">Theo dõi trạng thái thanh toán và thông tin các hóa đơn đã giao dịch</p>
+    </div>
+
+    <!-- ORDERS TABLE -->
+    <div class="card border-0 shadow-sm p-3 mb-5" style="border-radius: 12px;">
+      <h4 class="font-weight-bold mb-3 text-teal"><i class="bi bi-bag-check-fill me-2"></i>Đơn Hàng Mua Sắm</h4>
+      <div class="table-responsive-custom">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>Mã Đơn Hàng</th>
+              <th>Người Nhận</th>
+              <th>Địa Chỉ Giao Hàng</th>
+              <th>Tổng Tiền</th>
+              <th>Thanh Toán</th>
+              <th>Trạng Thái Giao Hàng</th>
+              <th>Ngày Đặt</th>
+            </tr>
+          </thead>
+          <tbody id="userOrdersTableBody">
+            <!-- Rendered via inline script below -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- INVOICES TABLE -->
+    <div class="card border-0 shadow-sm p-3" style="border-radius: 12px;">
+      <h4 class="font-weight-bold mb-3 text-accent" style="color: var(--accent-color);"><i class="bi bi-receipt me-2"></i>Hóa Đơn Dịch Vụ</h4>
+      <div class="table-responsive-custom">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>Mã Hóa Đơn</th>
+              <th>Khách Hàng</th>
+              <th>Hình Thức Thanh Toán</th>
+              <th>Tổng Tiền</th>
+              <th>Trạng Thái</th>
+              <th>Ngày Tạo</th>
+            </tr>
+          </thead>
+          <tbody id="userInvoicesTableBody">
+            <!-- Rendered via inline script below -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer-petcare">
+    <div class="container text-center">
+      <p class="mb-0">&copy; 2026 PetCare System. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../JS/storage.js"></script>
+  <script src="../JS/auth.js"></script>
+  <script src="../JS/main.js"></script>
+  <script src="../JS/navbar.js"></script>
+  <script src="../JS/search.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const ordersBody = document.getElementById('userOrdersTableBody');
+      const invoicesBody = document.getElementById('userInvoicesTableBody');
+
+      if (!AuthModule.isLoggedIn()) {
+        ordersBody.innerHTML = `<tr><td colspan="7" class="text-center py-4">Vui lòng đăng nhập để xem đơn hàng.</td></tr>`;
+        invoicesBody.innerHTML = `<tr><td colspan="6" class="text-center py-4">Vui lòng đăng nhập để xem hóa đơn.</td></tr>`;
+        return;
+      }
+
+      const currentUser = AuthModule.getCurrentUser();
+      const orders = StorageModule.getData(STORAGE_KEYS.ORDERS).filter(o => o.user_id === currentUser.id);
+      const invoices = StorageModule.getData(STORAGE_KEYS.INVOICES).filter(i => i.user_id === currentUser.id);
+
+      if (orders.length === 0) {
+        ordersBody.innerHTML = `<tr><td colspan="7" class="text-center text-muted py-4">Bạn chưa có đơn hàng nào.</td></tr>`;
+      } else {
+        ordersBody.innerHTML = orders.map(o => `
+          <tr>
+            <td><strong>#PC-${o.id}</strong></td>
+            <td>${o.customer_name}<br><small class="text-muted">${o.phone}</small></td>
+            <td>${o.address}</td>
+            <td class="font-weight-bold text-accent" style="color:var(--accent-color);">${MainModule.formatCurrency(o.total_amount)}</td>
+            <td><span class="badge ${o.payment_method === 'QR' ? 'bg-primary' : 'bg-secondary'}">${o.payment_method}</span></td>
+            <td><span class="badge ${o.order_status === 'DELIVERED' ? 'bg-success' : 'bg-warning text-dark'}">${o.order_status}</span></td>
+            <td>${MainModule.formatDate(o.created_at)}</td>
+          </tr>
+        `).join('');
+      }
+
+      if (invoices.length === 0) {
+        invoicesBody.innerHTML = `<tr><td colspan="6" class="text-center text-muted py-4">Bạn chưa có hóa đơn thanh toán dịch vụ nào.</td></tr>`;
+      } else {
+        invoicesBody.innerHTML = invoices.map(i => `
+          <tr>
+            <td><strong>#${i.id}</strong></td>
+            <td>${i.customer_name || currentUser.full_name}</td>
+            <td><span class="badge ${i.payment_method === 'QR' ? 'bg-primary' : 'bg-secondary'}">${i.payment_method}</span></td>
+            <td class="font-weight-bold text-teal">${MainModule.formatCurrency(i.total_amount)}</td>
+            <td><span class="badge bg-success">${i.payment_status}</span></td>
+            <td>${MainModule.formatDate(i.created_at)}</td>
+          </tr>
+        `).join('');
+      }
+    });
+  </script>
+</body>
+</html>

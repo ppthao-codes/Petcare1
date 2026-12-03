@@ -1,0 +1,56 @@
+/* ============================================================
+   PETCARE CART & CHECKOUT STYLESHEET
+   ============================================================ */
+
+/* Cart Table & Elements */
+.cart-table img {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+
+.quantity-control {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.quantity-control button {
+  background: #f8fafc;
+  border: none;
+  padding: 0.35rem 0.75rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.quantity-control button:hover {
+  background: var(--primary-light);
+  color: var(--primary-color);
+}
+
+.quantity-control input {
+  width: 45px;
+  text-align: center;
+  border: none;
+  font-weight: 600;
+}
+
+/* Checkout QR Box */
+.qr-demo-box {
+  background: #ffffff;
+  border: 2px dashed var(--primary-color);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.qr-demo-img {
+  max-width: 220px;
+  margin: 1rem auto;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+}

@@ -1,0 +1,309 @@
+/* ============================================================
+   PETCARE WEBSITE - PREMIUM MODERN DESIGN SYSTEM (ULTRA REDESIGN)
+   Color System: Vibrant Teal/Mint (#14b8a6, #0d9488, #2dd4bf), Warm Coral Accent (#ff6b35)
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --primary-color: #14b8a6;
+  --primary-hover: #0d9488;
+  --primary-dark: #0f766e;
+  --primary-light: #ccfbf1;
+  --primary-ultra-light: #f0fdf4;
+  --accent-color: #ff6b35;
+  --accent-hover: #e8551f;
+  --accent-light: #fff7ed;
+  --dark-color: #0f172a;
+  --dark-surface: #1e293b;
+  --light-bg: #f8fafc;
+  --card-bg: #ffffff;
+  --border-color: #e2e8f0;
+  --border-focus: #2dd4bf;
+  --text-primary: #1e293b;
+  --text-muted: #64748b;
+  --font-heading: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 50px;
+  --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.03), 0 2px 4px -2px rgba(0, 0, 0, 0.03);
+  --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 20px 40px -15px rgba(20, 184, 166, 0.18);
+  --shadow-glow: 0 0 25px rgba(20, 184, 166, 0.35);
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--light-bg);
+  color: var(--text-primary);
+  line-height: 1.65;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--dark-color);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Gradient Text */
+.text-gradient {
+  background: linear-gradient(135deg, #0d9488 0%, #14b8a6 50%, #2dd4bf 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-accent {
+  color: var(--accent-color) !important;
+}
+
+.text-teal {
+  color: var(--primary-color) !important;
+}
+
+/* Section Title Upgrade */
+.section-title {
+  text-align: center;
+  margin-bottom: 3rem;
+  position: relative;
+}
+
+.section-title h2 {
+  font-size: 2.3rem;
+  font-weight: 800;
+  position: relative;
+  display: inline-block;
+}
+
+.section-title p {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  max-width: 650px;
+  margin: 0.5rem auto 0;
+}
+
+.section-title::after {
+  content: '';
+  display: block;
+  width: 70px;
+  height: 5px;
+  background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+  margin: 14px auto 0;
+  border-radius: var(--radius-pill);
+}
+
+/* Redesigned Premium Buttons */
+.btn {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1.5rem;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: none;
+}
+
+.btn-petcare {
+  background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 15px rgba(20, 184, 166, 0.3);
+}
+
+.btn-petcare:hover {
+  background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+  color: #ffffff;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(20, 184, 166, 0.45);
+}
+
+.btn-accent {
+  background: linear-gradient(135deg, #ff6b35 0%, #e8551f 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+}
+
+.btn-accent:hover {
+  background: linear-gradient(135deg, #e8551f 0%, #c43e0e 100%);
+  color: #ffffff;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(255, 107, 53, 0.45);
+}
+
+.btn-outline-petcare {
+  background: transparent;
+  border: 2px solid var(--primary-color);
+  color: var(--primary-color);
+}
+
+.btn-outline-petcare:hover {
+  background: var(--primary-color);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(20, 184, 166, 0.25);
+}
+
+/* ============================================================
+   GLOBAL FORM REDESIGN (Slick inputs, floating controls, focus rings)
+   ============================================================ */
+.form-control,
+.form-select {
+  font-family: var(--font-body);
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-color);
+  padding: 0.8rem 1.1rem;
+  font-size: 0.98rem;
+  color: var(--text-primary);
+  background-color: #ffffff;
+  transition: var(--transition);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.01);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--primary-color);
+  background-color: #ffffff;
+  box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.15);
+  outline: none;
+}
+
+.form-label {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: var(--dark-color);
+  margin-bottom: 0.5rem;
+  font-size: 0.92rem;
+}
+
+.input-group {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.input-group .form-control {
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+
+.input-group-text {
+  background-color: var(--primary-light);
+  color: var(--primary-dark);
+  border: 1.5px solid var(--border-color);
+  border-right: none;
+  border-radius: var(--radius-md) 0 0 var(--radius-md);
+  font-size: 1.1rem;
+  padding: 0 1.1rem;
+}
+
+/* Glassmorphism Cards */
+.pet-card,
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  overflow: hidden;
+}
+
+.pet-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--primary-light);
+}
+
+.pet-card-img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.pet-card:hover .pet-card-img {
+  transform: scale(1.05);
+}
+
+/* Badges */
+.badge-petcare {
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  font-weight: 700;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  letter-spacing: 0.3px;
+}
+
+.badge-status-pending { background-color: #fef3c7; color: #b45309; }
+.badge-status-confirmed { background-color: #dbeafe; color: #1d4ed8; }
+.badge-status-progress { background-color: #e0e7ff; color: #4338ca; }
+.badge-status-completed { background-color: #dcfce7; color: #15803d; }
+.badge-status-cancelled { background-color: #fee2e2; color: #b91c1c; }
+
+/* Breadcrumb Styling */
+.petcare-breadcrumb {
+  background: #ffffff;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 2.5rem;
+}
+
+.petcare-breadcrumb .breadcrumb {
+  margin-bottom: 0;
+  font-family: var(--font-heading);
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.petcare-breadcrumb a {
+  color: var(--primary-color);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* Floating Hotline Accent */
+.emergency-float {
+  position: fixed;
+  bottom: 25px;
+  left: 25px;
+  z-index: 999;
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: #fff;
+  padding: 0.85rem 1.5rem;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 8px 25px rgba(239, 68, 68, 0.4);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-decoration: none;
+  animation: pulse 2.5s infinite;
+  transition: var(--transition);
+}
+
+.emergency-float:hover {
+  color: #fff;
+  transform: scale(1.06);
+  box-shadow: 0 12px 30px rgba(239, 68, 68, 0.55);
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}

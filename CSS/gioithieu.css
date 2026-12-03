@@ -1,0 +1,39 @@
+/* ============================================================
+   PETCARE GIOITHIEU STYLESHEET
+   ============================================================ */
+
+.about-hero-box {
+  background: linear-gradient(135deg, rgba(20, 184, 166, 0.08), rgba(15, 118, 110, 0.12));
+  border-radius: var(--radius-lg);
+  padding: 3rem;
+  border: 1px solid var(--primary-light);
+}
+
+.core-value-card {
+  background: #ffffff;
+  padding: 2rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+  transition: var(--transition);
+}
+
+.core-value-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary-color);
+}
+
+.core-value-icon {
+  width: 65px;
+  height: 65px;
+  background: var(--primary-light);
+  color: var(--primary-color);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+  margin: 0 auto 1.25rem;
+}

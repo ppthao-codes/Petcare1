@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản Lý Thú Cưng - PetCare System</title>
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../CSS/style.css">
+  <link rel="stylesheet" href="../CSS/navbar.css">
+  <link rel="stylesheet" href="../CSS/footer.css">
+  <link rel="stylesheet" href="../CSS/pets.css">
+  <link rel="stylesheet" href="../CSS/mobile.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-petcare">
+    <div class="container">
+      <a class="navbar-brand-petcare" href="index.html">
+        <i class="bi bi-heart-pulse-fill text-teal"></i>
+        <span>PETCARE</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#petcareNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="petcareNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link nav-link-petcare" href="index.html">Trang chủ</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-petcare" href="../GioiThieu/gioi-thieu.html">Giới thiệu</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-petcare" href="services.html">Dịch vụ</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-petcare" href="appointments.html">Đặt lịch</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-petcare active" href="pets.html">Thú cưng</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-petcare" href="shop.html">Cửa hàng</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-petcare" href="../TinTuc/tin-tuc.html">Tin tức</a></li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-3">
+          <a href="#" id="globalSearchBtn" class="nav-icon-btn"><i class="bi bi-search"></i></a>
+          <a href="cart.html" class="nav-icon-btn"><i class="bi bi-cart3"></i><span class="badge-cart-count">0</span></a>
+          <div id="navbarUserContainer"></div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- BREADCRUMB -->
+  <div class="petcare-breadcrumb">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html">Trang chủ</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Danh Sách Thú Cưng</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <!-- MAIN CONTAINER -->
+  <main class="container py-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+      <div>
+        <h2 class="font-weight-bold mb-1">Danh Sách Thú Cưng Của Bạn</h2>
+        <p class="text-muted mb-0">Quản lý thông tin y tế, sức khỏe và lịch trình dịch vụ của các bé</p>
+      </div>
+      <a href="add-pet.html" class="btn btn-petcare px-4"><i class="bi bi-plus-lg me-1"></i>+ Thêm Thú Cưng Mới</a>
+    </div>
+
+    <!-- SEARCH & FILTER TOOLBAR -->
+    <div class="card border-0 shadow-sm p-3 mb-4" style="border-radius: 12px;">
+      <div class="row g-3">
+        <div class="col-md-7">
+          <div class="input-group">
+            <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+            <input type="text" id="petSearchInput" class="form-control" placeholder="Tìm kiếm thú cưng theo tên, giống, màu sắc...">
+          </div>
+        </div>
+        <div class="col-md-5">
+          <select id="petSpeciesFilter" class="form-select">
+            <option value="ALL">-- Tất cả loài (Chó, Mèo, Khác) --</option>
+            <option value="Chó">🐶 Chó</option>
+            <option value="Mèo">🐱 Mèo</option>
+            <option value="Khác">🐾 Khác</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- PETS GRID CONTAINER -->
+    <div class="row g-4" id="petsGridContainer">
+      <!-- Rendered dynamically by JS/pets.js -->
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer-petcare">
+    <div class="container text-center">
+      <p class="mb-0">&copy; 2026 PetCare System. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../JS/storage.js"></script>
+  <script src="../JS/auth.js"></script>
+  <script src="../JS/main.js"></script>
+  <script src="../JS/navbar.js"></script>
+  <script src="../JS/pets.js"></script>
+  <script src="../JS/search.js"></script>
+</body>
+</html>

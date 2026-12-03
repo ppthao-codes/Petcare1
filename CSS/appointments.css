@@ -1,0 +1,117 @@
+/* ============================================================
+   PETCARE APPOINTMENTS FORM & WIZARD REDESIGN
+   ============================================================ */
+
+.appointment-card {
+  background: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: 3rem;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-color);
+  position: relative;
+}
+
+.appointment-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.summary-box {
+  background: linear-gradient(145deg, #f0fdf4 0%, #ccfbf1 100%);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  border: 1.5px solid rgba(20, 184, 166, 0.25);
+  box-shadow: var(--shadow-md);
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.9rem;
+  font-size: 0.96rem;
+}
+
+.summary-row span:first-child {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.summary-row.total {
+  border-top: 2px dashed var(--primary-color);
+  padding-top: 1rem;
+  margin-top: 1rem;
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: var(--primary-dark);
+}
+
+/* Custom Interactive Radio Cards for Transport */
+.transport-option-card {
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  cursor: pointer;
+  transition: var(--transition);
+  background: #ffffff;
+  margin-bottom: 0.75rem;
+}
+
+.transport-option-card:hover,
+.transport-option-card.active {
+  border-color: var(--primary-color);
+  background: var(--primary-ultra-light);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(20, 184, 166, 0.12);
+}
+
+/* Doctor & Staff Profile Cards */
+.doctor-card {
+  background: #ffffff;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  text-align: center;
+  height: 100%;
+}
+
+.doctor-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--primary-light);
+}
+
+.doctor-card img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.doctor-card:hover img {
+  transform: scale(1.06);
+}
+
+.doctor-info {
+  padding: 1.5rem;
+}
+
+.doctor-specialty {
+  color: var(--primary-color);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.88rem;
+  background: var(--primary-light);
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--radius-pill);
+  display: inline-block;
+  margin-top: 0.35rem;
+}

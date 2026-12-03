@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đặt Lịch Chăm Sóc & Khám Bệnh - PetCare System</title>
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+  
+  <link rel="stylesheet" href="../CSS/style.css">
+  <link rel="stylesheet" href="../CSS/navbar.css">
+  <link rel="stylesheet" href="../CSS/footer.css">
+  <link rel="stylesheet" href="../CSS/appointments.css">
+  <link rel="stylesheet" href="../CSS/mobile.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-petcare">
+    <div class="container">
+      <a class="navbar-brand-petcare" href="index.html">
+        <i class="bi bi-heart-pulse-fill"></i>
+        <span>PETCARE</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#petcareNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="petcareNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link nav-link-petcare" href="index.html">Trang chủ</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-petcare" href="../GioiThieu/gioi-thieu.html">Giới thiệu</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-petcare" href="services.html">Dịch vụ</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-petcare active" href="appointments.html">Đặt lịch</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-petcare" href="pets.html">Thú cưng</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-petcare" href="shop.html">Cửa hàng</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-petcare" href="../TinTuc/tin-tuc.html">Tin tức</a></li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-3">
+          <a href="#" id="globalSearchBtn" class="nav-icon-btn"><i class="bi bi-search"></i></a>
+          <a href="cart.html" class="nav-icon-btn"><i class="bi bi-cart3"></i><span class="badge-cart-count">0</span></a>
+          <div id="navbarUserContainer"></div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- BREADCRUMB -->
+  <div class="petcare-breadcrumb">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html">Trang chủ</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Đặt Lịch Dịch Vụ</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <main class="container py-4">
+    <div class="row g-4">
+      <!-- BOOKING FORM CARD REDESIGN -->
+      <div class="col-lg-8">
+        <div class="appointment-card">
+          <h3 class="font-weight-bold mb-1 text-teal"><i class="bi bi-calendar-check-fill me-2"></i>Đặt Lịch Chăm Sóc Thú Cưng</h3>
+          <p class="text-muted mb-4">Điền đầy đủ thông tin bên dưới để đặt hẹn khám, spa hoặc đưa đón tận nhà</p>
+
+          <form id="appointmentBookingForm" novalidate>
+            <!-- 1. CHỌN THÚ CƯNG -->
+            <div class="mb-4">
+              <label for="bookingPetSelect" class="form-label">1. Chọn Thú Cưng (*)</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-heart-fill text-danger"></i></span>
+                <select id="bookingPetSelect" class="form-select" required>
+                  <option value="">-- Vui lòng chọn thú cưng --</option>
+                </select>
+              </div>
+              <small class="text-muted d-block mt-1">Chưa có thú cưng trong hồ sơ? <a href="add-pet.html" class="text-teal font-weight-bold">Thêm thú cưng mới</a></small>
+            </div>
+
+            <!-- 2. CHỌN NHÓM DỊCH VỤ & DỊCH VỤ CỤ THỂ -->
+            <div class="row g-3 mb-4">
+              <div class="col-md-6">
+                <label for="bookingCategorySelect" class="form-label">2. Nhóm Dịch Vụ (*)</label>
+                <div class="input-group">
+                  <span class="input-group-text"><i class="bi bi-grid-fill"></i></span>
+                  <select id="bookingCategorySelect" class="form-select" required>
+                    <option value="">-- Tất cả nhóm --</option>
+                    <option value="MEDICAL">🏥 Y tế & Khám bệnh</option>
+                    <option value="SPA">✂️ Spa & Grooming</option>
+                    <option value="BOARDING">🏨 Lưu trú khách sạn VIP</option>
+                    <option value="TRANSPORT">🚚 Vận chuyển đưa đón</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="bookingServiceSelect" class="form-label">3. Chọn Dịch Vụ Cụ Thể (*)</label>
+                <div class="input-group">
+                  <span class="input-group-text"><i class="bi bi-list-check"></i></span>
+                  <select id="bookingServiceSelect" class="form-select" required>
+                    <option value="">-- Chọn dịch vụ --</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4. CHỌN NGÀY & GIỜ -->
+            <div class="row g-3 mb-4">
+              <div class="col-md-6">
+                <label for="bookingDate" class="form-label">4. Chọn Ngày Hẹn (*)</label>
+                <div class="input-group">
+                  <span class="input-group-text"><i class="bi bi-calendar-event"></i></span>
+                  <input type="date" id="bookingDate" class="form-control" required>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="bookingTime" class="form-label">5. Chọn Giờ Hẹn (*)</label>
+                <div class="input-group">
+                  <span class="input-group-text"><i class="bi bi-clock"></i></span>
+                  <select id="bookingTime" class="form-select" required>
+                    <option value="">-- Chọn khung giờ --</option>
+                    <option value="08:30">08:30 sáng</option>
+                    <option value="09:30">09:30 sáng</option>
+                    <option value="10:30">10:30 sáng</option>
+                    <option value="14:00">14:00 chiều</option>
+                    <option value="15:30">15:30 chiều</option>
+                    <option value="17:00">17:00 chiều</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- 6. CHỌN BÁC SĨ -->
+            <div class="mb-4">
+              <label for="bookingDoctorSelect" class="form-label">6. Chọn Bác Sĩ / Chuyên Viên Phụ Trách</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-person-badge"></i></span>
+                <select id="bookingDoctorSelect" class="form-select">
+                  <option value="Bác sĩ trực ban">Bác sĩ / Nhân viên trực ban (Tự động sắp xếp)</option>
+                  <option value="BS. Trần Thị Bình">BS. Trần Thị Bình (Nội khoa - Dinh dưỡng)</option>
+                  <option value="BS. Lê Thị Mai">BS. Lê Thị Mai (Tiêm chủng - Sản)</option>
+                  <option value="BS. Hoàng Trọng Nghĩa">BS. Hoàng Trọng Nghĩa (Ngoại phẫu thuật)</option>
+                  <option value="BS. Nguyễn Văn An">BS. Nguyễn Văn An (Khám tổng quát)</option>
+                  <option value="NV. Lê Văn Minh">NV. Lê Văn Minh (Master Groomer Spa)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- 7. HÌNH THỨC VẬN CHUYỂN REDESIGN -->
+            <div class="mb-4">
+              <label class="form-label mb-2">7. Phương Thức Đưa Đón Thú Cưng</label>
+              
+              <div class="transport-option-card active" onclick="document.getElementById('transSelf').click()">
+                <div class="form-check d-flex align-items-center gap-3">
+                  <input class="form-check-input" type="radio" name="transportType" id="transSelf" value="SELF" checked>
+                  <label class="form-check-label font-weight-bold cursor-pointer" for="transSelf">
+                    <i class="bi bi-geo-alt-fill text-primary me-2"></i>Khách tự đưa thú cưng đến cửa hàng
+                  </label>
+                </div>
+              </div>
+
+              <div class="transport-option-card" onclick="document.getElementById('transPickup').click()">
+                <div class="form-check d-flex align-items-center gap-3">
+                  <input class="form-check-input" type="radio" name="transportType" id="transPickup" value="HOME_PICKUP">
+                  <label class="form-check-label font-weight-bold cursor-pointer" for="transPickup">
+                    <i class="bi bi-truck text-accent me-2"></i>PetCare vận chuyển đưa đón tại nhà (+100.000đ)
+                  </label>
+                </div>
+              </div>
+
+              <div class="mt-3" id="pickupAddressContainer" style="display: none;">
+                <label for="pickupAddress" class="form-label text-teal">Địa Chỉ Đón Thú Cưng Tận Nhà (*)</label>
+                <div class="input-group">
+                  <span class="input-group-text"><i class="bi bi-house-door"></i></span>
+                  <input type="text" id="pickupAddress" class="form-control" placeholder="Nhập địa chỉ nhà cụ thể để xe PetCare đến đón">
+                </div>
+              </div>
+            </div>
+
+            <!-- GHI CHÚ -->
+            <div class="mb-4">
+              <label for="bookingNote" class="form-label">Ghi Chú Thêm</label>
+              <textarea id="bookingNote" class="form-control" rows="3" placeholder="Ví dụ: Bé sợ tiếng ồn, làm kỹ phần tai..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-petcare w-100 py-3 fs-5"><i class="bi bi-check-circle-fill me-2"></i>Xác Nhận Đặt Lịch Ngay</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- SUMMARY SIDEBAR -->
+      <div class="col-lg-4">
+        <div class="summary-box sticky-top" style="top: 100px;">
+          <h4 class="font-weight-bold mb-3 text-teal border-bottom pb-2"><i class="bi bi-card-checklist me-2"></i>Tóm Tắt Lịch Hẹn</h4>
+
+          <div class="summary-row">
+            <span>Thú cưng:</span>
+            <strong id="sumPet" class="text-dark">Chưa chọn</strong>
+          </div>
+          <div class="summary-row">
+            <span>Dịch vụ:</span>
+            <strong id="sumService" class="text-dark">Chưa chọn</strong>
+          </div>
+          <div class="summary-row">
+            <span>Bác sĩ:</span>
+            <strong id="sumDoctor" class="text-dark">Bác sĩ trực ban</strong>
+          </div>
+          <div class="summary-row">
+            <span>Ngày & Giờ:</span>
+            <strong id="sumDateTime" class="text-dark">Chưa chọn</strong>
+          </div>
+          <div class="summary-row">
+            <span>Vận chuyển:</span>
+            <span id="sumTransport" class="small text-muted">Tự đưa đến</span>
+          </div>
+
+          <div class="summary-row total">
+            <span>TỔNG CHI PHÍ:</span>
+            <span id="sumPrice">0 đ</span>
+          </div>
+
+          <div class="alert alert-light mt-4 mb-0 small text-muted border" style="border-radius: 12px;">
+            <i class="bi bi-shield-check text-success me-1"></i> Miễn phí hủy lịch trước 2 giờ. Theo dõi trạng thái trong hồ sơ cá nhân.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MY APPOINTMENTS HISTORY TABLE -->
+    <div class="mt-5 pt-4 border-top">
+      <h3 class="font-weight-bold mb-3"><i class="bi bi-clock-history me-2 text-teal"></i>Lịch Sử Lịch Hẹn Của Tôi</h3>
+      <div class="card border-0 shadow-sm p-3">
+        <div class="table-responsive-custom">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>Mã Lịch Hẹn</th>
+                <th>Thú Cưng</th>
+                <th>Dịch Vụ</th>
+                <th>Bác Sĩ</th>
+                <th>Thời Gian Hẹn</th>
+                <th>Trạng Thái</th>
+                <th>Thao Tác</th>
+              </tr>
+            </thead>
+            <tbody id="userAppointmentsTableBody">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer-petcare">
+    <div class="container text-center">
+      <p class="mb-0">&copy; 2026 PetCare System. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../JS/storage.js"></script>
+  <script src="../JS/auth.js"></script>
+  <script src="../JS/main.js"></script>
+  <script src="../JS/navbar.js"></script>
+  <script src="../JS/appointments.js"></script>
+  <script src="../JS/search.js"></script>
+</body>
+</html>

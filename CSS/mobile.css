@@ -1,0 +1,56 @@
+/* ============================================================
+   PETCARE MOBILE & RESPONSIVE STYLESHEET
+   ============================================================ */
+
+@media (max-width: 991.98px) {
+  .section-title h2 {
+    font-size: 1.8rem;
+  }
+  
+  .hero-banner {
+    min-height: 400px;
+    padding: 3rem 1rem;
+  }
+  
+  .admin-sidebar {
+    position: static;
+    width: 100%;
+    margin-bottom: 1.5rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .emergency-float {
+    bottom: 15px;
+    left: 15px;
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+  }
+  
+  .table-responsive-custom {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .checkout-summary-box {
+    margin-top: 1.5rem;
+  }
+  
+  .doctor-card img,
+  .staff-card img {
+    height: 200px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .section-title h2 {
+    font-size: 1.5rem;
+  }
+  
+  .btn-petcare, .btn-accent {
+    width: 100%;
+    justify-content: center;
+  }
+}

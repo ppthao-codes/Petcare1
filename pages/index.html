@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PetCare - Hệ Thống Quản Lý Và Chăm Sóc Thú Cưng</title>
+  
+  <!-- Bootstrap 5 & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+  
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="../CSS/style.css">
+  <link rel="stylesheet" href="../CSS/navbar.css">
+  <link rel="stylesheet" href="../CSS/footer.css">
+  <link rel="stylesheet" href="../CSS/services.css">
+  <link rel="stylesheet" href="../CSS/tintuc.css">
+  <link rel="stylesheet" href="../CSS/mobile.css">
+</head>
+<body>
+
+  <!-- Floating Emergency 24/7 Hotline Button -->
+  <a href="tel:19001234" class="emergency-float">
+    <i class="bi bi-telephone-fill fs-5"></i>
+    <span>HOTLINE CẤP CỨU 24/7: 1900 1234</span>
+  </a>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-petcare">
+    <div class="container">
+      <a class="navbar-brand-petcare" href="index.html">
+        <i class="bi bi-heart-pulse-fill"></i>
+        <span>PETCARE</span>
+      </a>
+      
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#petcareNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="petcareNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link nav-link-petcare active" href="index.html">Trang chủ</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-petcare" href="../GioiThieu/gioi-thieu.html">Giới thiệu</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-petcare" href="services.html">Dịch vụ</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-petcare" href="appointments.html">Đặt lịch</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-petcare" href="pets.html">Thú cưng</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-petcare" href="shop.html">Cửa hàng</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-petcare" href="../TinTuc/tin-tuc.html">Tin tức</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-petcare" href="#footerContact">Liên hệ</a></li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-3">
+          <a href="#" id="globalSearchBtn" class="nav-icon-btn" title="Tìm kiếm">
+            <i class="bi bi-search"></i>
+          </a>
+
+          <a href="cart.html" class="nav-icon-btn" title="Giỏ hàng">
+            <i class="bi bi-cart3"></i>
+            <span class="badge-cart-count">0</span>
+          </a>
+
+          <!-- User Dynamic Auth Menu -->
+          <div id="navbarUserContainer"></div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 1. HERO BANNER SLIDER -->
+  <section class="position-relative">
+    <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+      </div>
+      <div class="carousel-inner">
+        <!-- Slide 1 -->
+        <div class="carousel-item active" style="height: 560px;">
+          <img src="https://images.unsplash.com/photo-1548767797-d8c844163c4c?auto=format&fit=crop&w=1600&q=80" class="d-block w-100 h-100" style="object-fit: cover; filter: brightness(0.6);" alt="PetCare Hero 1">
+          <div class="carousel-caption d-flex flex-column justify-content-center h-100 text-start" style="left: 10%; right: 10%;">
+            <span class="badge-petcare d-inline-block align-self-start mb-3 px-3 py-2 fs-6">HỆ SINH THÁI CHĂM SÓC THÚ CƯNG TOÀN DIỆN</span>
+            <h1 class="display-3 font-weight-bold text-white mb-3">PETCARE<br><span style="color: #2dd4bf;">Chăm Sóc Thú Cưng – Trao Trọn Yêu Thương</span></h1>
+            <p class="fs-5 text-light mb-4" style="max-width: 650px;">Phòng khám thú y y khoa cao cấp, Spa Grooming chuyên nghiệp, Khách sạn lưu trú 5 sao và Xe vận chuyển đưa đón tận nhà.</p>
+            <div class="d-flex gap-3">
+              <a href="appointments.html" class="btn btn-petcare btn-lg px-4 py-3"><i class="bi bi-calendar-check-fill me-2"></i>Đặt Lịch Ngay</a>
+              <a href="services.html" class="btn btn-outline-light btn-lg px-4 py-3"><i class="bi bi-compass-fill me-2"></i>Khám Phá Dịch Vụ</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="carousel-item" style="height: 560px;">
+          <img src="https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?auto=format&fit=crop&w=1600&q=80" class="d-block w-100 h-100" style="object-fit: cover; filter: brightness(0.6);" alt="PetCare Hero 2">
+          <div class="carousel-caption d-flex flex-column justify-content-center h-100 text-start" style="left: 10%; right: 10%;">
+            <span class="badge bg-danger d-inline-block align-self-start mb-3 px-3 py-2 fs-6">ĐỘI NGŨ BÁC SĨ THÚ Y CHUYÊN KHOA</span>
+            <h1 class="display-3 font-weight-bold text-white mb-3">Cấp Cứu Thú Y 24/7 & Khám Định Kỳ</h1>
+            <p class="fs-5 text-light mb-4" style="max-width: 650px;">Trang thiết bị X-quang, Siêu âm, Phòng mổ vô trùng sẵn sàng phục vụ 24h mỗi ngày.</p>
+            <div class="d-flex gap-3">
+              <a href="tel:19001234" class="btn btn-accent btn-lg px-4 py-3"><i class="bi bi-telephone-fill me-2"></i>Gọi Hotline Cấp Cứu</a>
+              <a href="services.html" class="btn btn-outline-light btn-lg px-4 py-3">Xem Bảng Giá</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="carousel-item" style="height: 560px;">
+          <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=1600&q=80" class="d-block w-100 h-100" style="object-fit: cover; filter: brightness(0.6);" alt="PetCare Hero 3">
+          <div class="carousel-caption d-flex flex-column justify-content-center h-100 text-start" style="left: 10%; right: 10%;">
+            <span class="badge bg-success d-inline-block align-self-start mb-3 px-3 py-2 fs-6">SPA & KHÁCH SẠN LƯU TRÚ VIP</span>
+            <h1 class="display-3 font-weight-bold text-white mb-3">Spa Grooming & Xe Đưa Đón Tận Nhà</h1>
+            <p class="fs-5 text-light mb-4" style="max-width: 650px;">Vận chuyển tận nhà, đưa đón trực tiếp thú cưng đến cửa hàng an toàn và tiện lợi.</p>
+            <div class="d-flex gap-3">
+              <a href="appointments.html" class="btn btn-petcare btn-lg px-4 py-3"><i class="bi bi-scissors me-2"></i>Đặt Lịch Spa</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- 2. DANH MỤC DỊCH VỤ HỆ THỐNG -->
+  <section class="py-5 bg-light">
+    <div class="container py-3">
+      <div class="section-title">
+        <h2>Hệ Sinh Thái Dịch Vụ PetCare</h2>
+        <p>Cung cấp đầy đủ các nhóm giải pháp y tế, làm đẹp, đưa đón và nghỉ dưỡng cho thú cưng</p>
+      </div>
+
+      <div class="row g-4">
+        <!-- SPA -->
+        <div class="col-lg-4">
+          <div class="card h-100 border-0 shadow-sm p-4" style="border-radius: 20px;">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <div class="stat-icon" style="background:#fef3c7; color:#d97706; width:65px; height:65px; border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:1.9rem;">
+                <i class="bi bi-scissors"></i>
+              </div>
+              <div>
+                <h4 class="font-weight-bold mb-0">A. SPA & GROOMING</h4>
+                <small class="text-muted">Chăm sóc sắc đẹp toàn diện</small>
+              </div>
+            </div>
+            <ul class="list-group list-group-flush mb-3">
+              <li class="list-group-item bg-transparent"><i class="bi bi-check-circle-fill text-teal me-2"></i>Cắt, Tỉa & Nhuộm Lông Thời Trang</li>
+              <li class="list-group-item bg-transparent"><i class="bi bi-check-circle-fill text-teal me-2"></i>Vệ Sinh Răng Miệng & Vệ Sinh Tai</li>
+              <li class="list-group-item bg-transparent"><i class="bi bi-check-circle-fill text-teal me-2"></i>Cắt Dũa Móng & Gỡ Rối Lông</li>
+              <li class="list-group-item bg-transparent"><i class="bi bi-check-circle-fill text-teal me-2"></i>Dưỡng Lông Tơ Deep Care</li>
+            </ul>
+            <a href="services.html" class="btn btn-outline-petcare mt-auto">Xem Chi Tiết Spa</a>
+          </div>
+        </div>
+
+        <!-- KHÁM BỆNH -->
+        <div class="col-lg-4">
+          <div class="card h-100 border-0 shadow-sm p-4" style="border-radius: 20px; border: 2px solid var(--primary-color) !important;">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <div class="stat-icon text-teal" style="background:var(--primary-light); color:var(--primary-color); width:65px; height:65px; border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:1.9rem;">
+                <i class="bi bi-hospital"></i>
+              </div>
+              <div>
+                <h4 class="font-weight-bold mb-0">B. Y TẾ & KHÁM BỆNH</h4>
+                <small class="text-teal font-weight-bold">Bác sĩ chuyên khoa y tế</small>
+              </div>
+            </div>
+            <ul class="list-group list-group-flush mb-3">
+              <li class="list-group-item bg-transparent d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-exclamation-triangle-fill text-danger me-2"></i>Cấp Cứu 24/7</span>
+                <a href="tel:19001234" class="btn btn-accent btn-sm py-1 px-3"><i class="bi bi-telephone-fill"></i> Gọi Hotline</a>
+              </li>
+              <li class="list-group-item bg-transparent"><i class="bi bi-check-circle-fill text-teal me-2"></i>Khám Định Kỳ, Phẫu Thuật, Xét Nghiệm</li>
+              <li class="list-group-item bg-transparent"><i class="bi bi-check-circle-fill text-teal me-2"></i>Tiêm Phòng Vắc Xin & Phòng Chống Bệnh</li>
+              <li class="list-group-item bg-transparent"><i class="bi bi-check-circle-fill text-teal me-2"></i>Hộ Sinh Chó Mèo & Tái Khám</li>
+            </ul>
+            <div class="alert alert-info py-2 mb-3 small" style="border-radius: 12px; font-size:0.88rem;">
+              <i class="bi bi-truck me-1"></i> <strong>Tái Khám:</strong> Vận chuyển tại nhà và trực tiếp đưa thú cưng đến cửa hàng.
+            </div>
+            <a href="appointments.html" class="btn btn-petcare mt-auto">Đặt Lịch Khám</a>
+          </div>
+        </div>
+
+        <!-- LƯU TRÚ & VẬN CHUYỂN -->
+        <div class="col-lg-4">
+          <div class="card h-100 border-0 shadow-sm p-4" style="border-radius: 20px;">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <div class="stat-icon" style="background:#e0e7ff; color:#4338ca; width:65px; height:65px; border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:1.9rem;">
+                <i class="bi bi-house-door"></i>
+              </div>
+              <div>
+                <h4 class="font-weight-bold mb-0">C. LƯU TRÚ & VẬN CHUYỂN</h4>
+                <small class="text-muted">Nghỉ dưỡng & Đưa đón</small>
+              </div>
+            </div>
+            <ul class="list-group list-group-flush mb-3">
+              <li class="list-group-item bg-transparent"><i class="bi bi-check-circle-fill text-teal me-2"></i>Lưu Chuồng Khách Sạn VIP (Phòng lạnh 24/7)</li>
+              <li class="list-group-item bg-transparent"><i class="bi bi-check-circle-fill text-teal me-2"></i>Hỗ Trợ Thủ Tục Xuất Nhập Cảnh</li>
+              <li class="list-group-item bg-transparent"><i class="bi bi-check-circle-fill text-teal me-2"></i>Vận Chuyển Thú Cưng Liên Tỉnh Trong Nước</li>
+            </ul>
+            <div class="alert alert-success py-2 mb-3 small" style="border-radius: 12px; font-size:0.88rem;">
+              <i class="bi bi-geo-alt me-1"></i> <strong>Lưu Chuồng:</strong> Vận chuyển tại nhà và trực tiếp đưa đến cửa hàng.
+            </div>
+            <a href="services.html" class="btn btn-outline-petcare mt-auto">Xem Dịch Vụ Lưu Trú</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. GIỚI THIỆU PHÒNG KHÁM -->
+  <section class="py-5">
+    <div class="container py-3">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <img src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?auto=format&fit=crop&w=800&q=80" class="img-fluid rounded-4 shadow-lg" alt="Phòng khám PetCare">
+        </div>
+        <div class="col-lg-6">
+          <span class="badge-petcare mb-3">VỀ HỆ THỐNG PETCARE</span>
+          <h2 class="display-6 font-weight-bold mb-3">Hệ Thống Thú Y & Chăm Sóc Thú Cưng Hàng Đầu</h2>
+          <p class="text-muted lead mb-4">Với hơn 6 năm kinh nghiệm, PetCare tự hào mang đến môi trường y tế đạt chuẩn quốc tế, trang thiết bị chẩn đoán hình ảnh tiên tiến và tình yêu thương vô điều kiện dành cho thú cưng.</p>
+
+          <div class="row g-4 mb-4">
+            <div class="col-6">
+              <div class="d-flex align-items-center gap-3">
+                <i class="bi bi-award-fill text-accent fs-1"></i>
+                <div>
+                  <h4 class="font-weight-bold mb-0">6+ Năm</h4>
+                  <small class="text-muted">Kinh nghiệm uy tín</small>
+                </div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="d-flex align-items-center gap-3">
+                <i class="bi bi-people-fill text-teal fs-1"></i>
+                <div>
+                  <h4 class="font-weight-bold mb-0">15.000+</h4>
+                  <small class="text-muted">Khách hàng tin tưởng</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <a href="../GioiThieu/gioi-thieu.html" class="btn btn-petcare px-4 py-3"><i class="bi bi-arrow-right-circle-fill me-1"></i>Xem Thêm Giới Thiệu</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. DỊCH VỤ NỔI BẬT CARDS -->
+  <section class="py-5 bg-light">
+    <div class="container py-3">
+      <div class="section-title">
+        <h2>Dịch Vụ Nổi Bật</h2>
+        <p>Các gói chăm sóc được khách hàng lựa chọn nhiều nhất tại PetCare</p>
+      </div>
+
+      <div class="row g-4" id="homeFeaturedServices">
+        <!-- Rendered dynamically from JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. ĐỘI NGŨ BÁC SĨ (4) & NHÂN VIÊN SPA (4) -->
+  <section class="py-5">
+    <div class="container py-3">
+      <div class="section-title">
+        <h2>Đội Ngũ Bác Sĩ & Chuyên Viên Spa</h2>
+        <p>Đội ngũ chuyên gia giàu kinh nghiệm, chu đáo và hết lòng vì sự khỏe mạnh của các bé</p>
+      </div>
+
+      <!-- BÁC SĨ (3 Nữ, 1 Nam) -->
+      <h4 class="font-weight-bold mb-4 text-teal"><i class="bi bi-person-badge-fill me-2"></i>Đội Ngũ Bác Sĩ Thú Y (4 Bác sĩ)</h4>
+      <div class="row g-4 mb-5">
+        <div class="col-lg-3 col-md-6">
+          <div class="doctor-card">
+            <img src="https://images.unsplash.com/photo-1594824813566-88855ce789c1?auto=format&fit=crop&w=400&q=80" alt="BS. Trần Thị Bình">
+            <div class="doctor-info">
+              <h5 class="font-weight-bold mb-1">BS. Trần Thị Bình</h5>
+              <span class="doctor-specialty">Chuyên Khoa Nội (Nữ)</span>
+              <p class="text-muted small mt-2 mb-0">8 năm kinh nghiệm chẩn đoán nội khoa chó mèo.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="doctor-card">
+            <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=400&q=80" alt="BS. Lê Thị Mai">
+            <div class="doctor-info">
+              <h5 class="font-weight-bold mb-1">BS. Lê Thị Mai</h5>
+              <span class="doctor-specialty">Tiêm Chủng & Sản Nhi (Nữ)</span>
+              <p class="text-muted small mt-2 mb-0">6 năm kinh nghiệm hộ sinh & tiêm phòng vắc xin.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="doctor-card">
+            <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=400&q=80" alt="BS. Hoàng Trọng Nghĩa">
+            <div class="doctor-info">
+              <h5 class="font-weight-bold mb-1">BS. Hoàng Trọng Nghĩa</h5>
+              <span class="doctor-specialty">Ngoại Nhi & Phẫu Thuật (Nam)</span>
+              <p class="text-muted small mt-2 mb-0">10 năm kinh nghiệm phẫu thuật mô mềm & xương.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="doctor-card">
+            <img src="https://images.unsplash.com/photo-1651008376811-b90baee60c1f?auto=format&fit=crop&w=400&q=80" alt="BS. Nguyễn Kim Ngân">
+            <div class="doctor-info">
+              <h5 class="font-weight-bold mb-1">BS. Nguyễn Kim Ngân</h5>
+              <span class="doctor-specialty">Cấp Cứu 24/7 (Nữ)</span>
+              <p class="text-muted small mt-2 mb-0">5 năm xử lý các ca cấp cứu khẩn cấp.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NHÂN VIÊN SPA (2 Nam, 2 Nữ) -->
+      <h4 class="font-weight-bold mb-4 text-accent"><i class="bi bi-scissors me-2"></i>Chuyên Viên Spa & Grooming (4 Nhân viên)</h4>
+      <div class="row g-4">
+        <div class="col-lg-3 col-md-6">
+          <div class="doctor-card">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" alt="NV. Lê Văn Minh">
+            <div class="doctor-info">
+              <h5 class="font-weight-bold mb-1">NV. Lê Văn Minh</h5>
+              <span class="doctor-specialty">Master Groomer (Nam)</span>
+              <p class="text-muted small mt-2 mb-0">5 năm tạo kiểu cắt tỉa lông nghệ thuật.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="doctor-card">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80" alt="NV. Phạm Quốc Bảo">
+            <div class="doctor-info">
+              <h5 class="font-weight-bold mb-1">NV. Phạm Quốc Bảo</h5>
+              <span class="doctor-specialty">Nhuộm & Gỡ Rối (Nam)</span>
+              <p class="text-muted small mt-2 mb-0">4 năm kinh nghiệm nhuộm màu an toàn.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="doctor-card">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80" alt="NV. Nguyễn Thu Trang">
+            <div class="doctor-info">
+              <h5 class="font-weight-bold mb-1">NV. Nguyễn Thu Trang</h5>
+              <span class="doctor-specialty">Chuyên Viên Spa (Nữ)</span>
+              <p class="text-muted small mt-2 mb-0">Nhẹ nhàng, kiên nhẫn với các bé nhút nhát.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="doctor-card">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80" alt="NV. Đỗ Hải Yến">
+            <div class="doctor-info">
+              <h5 class="font-weight-bold mb-1">NV. Đỗ Hải Yến</h5>
+              <span class="doctor-specialty">Vệ Sinh Răng Móng (Nữ)</span>
+              <p class="text-muted small mt-2 mb-0">Chăm sóc răng móng kỹ lưỡng, nhẹ nhàng.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. TIN TỨC MỚI (6 bài viết) -->
+  <section class="py-5 bg-light">
+    <div class="container py-3">
+      <div class="section-title">
+        <h2>Tin Tức & Cẩm Nang Chăm Sóc Thú Cưng</h2>
+        <p>Cập nhật kiến thức y khoa thú y và mẹo chăm sóc chó mèo từ các chuyên gia</p>
+      </div>
+
+      <div class="row g-4" id="homeNewsContainer">
+        <!-- Rendered dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FEEDBACK KHÁCH HÀNG CAROUSEL -->
+  <section class="py-5">
+    <div class="container py-3">
+      <div class="section-title">
+        <h2>Đánh Giá Từ Khách Hàng</h2>
+        <p>Phản hồi thực tế từ các chủ nhân thú cưng đã sử dụng dịch vụ tại PetCare</p>
+      </div>
+
+      <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner" id="homeTestimonialsContainer">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. CTA CALL TO ACTION -->
+  <section class="py-5 text-white" style="background: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%); border-radius: 30px; margin: 0 1rem;">
+    <div class="container text-center py-4">
+      <h2 class="display-5 font-weight-bold text-white mb-3">Đặt Lịch Chăm Sóc Cho Thú Cưng Ngay Hôm Nay</h2>
+      <p class="fs-5 mb-4 text-light">Dành tặng cho bé yêu trải nghiệm chăm sóc y tế và làm đẹp hoàn hảo nhất!</p>
+      <a href="appointments.html" class="btn btn-accent btn-lg px-5 py-3 shadow-lg"><i class="bi bi-calendar-check-fill me-2"></i>Đặt Lịch Ngay</a>
+    </div>
+  </section>
+
+  <!-- 9. FOOTER REDESIGN WITH NEWSLETTER -->
+  <footer class="footer-petcare" id="footerContact">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <div class="footer-brand">
+            <i class="bi bi-heart-pulse-fill"></i> PETCARE
+          </div>
+          <p class="footer-desc">Hệ thống dịch vụ chăm sóc và y tế thú cưng toàn diện. Đưa đón tận nhà, tư vấn 24/7 và đồng hành cùng sức khỏe thú cưng của bạn.</p>
+          
+          <div class="social-icons">
+            <a href="#" class="social-icon-btn"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="social-icon-btn"><i class="bi bi-youtube"></i></a>
+            <a href="#" class="social-icon-btn"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="social-icon-btn"><i class="bi bi-tiktok"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-6">
+          <h5 class="footer-heading">Liên Kết Nhanh</h5>
+          <ul class="footer-links">
+            <li><a href="index.html"><i class="bi bi-chevron-right me-1"></i>Trang chủ</a></li>
+            <li><a href="../GioiThieu/gioi-thieu.html"><i class="bi bi-chevron-right me-1"></i>Giới thiệu</a></li>
+            <li><a href="services.html"><i class="bi bi-chevron-right me-1"></i>Dịch vụ</a></li>
+            <li><a href="appointments.html"><i class="bi bi-chevron-right me-1"></i>Đặt lịch</a></li>
+            <li><a href="shop.html"><i class="bi bi-chevron-right me-1"></i>Cửa hàng</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h5 class="footer-heading">Dịch Vụ Chính</h5>
+          <ul class="footer-links">
+            <li><a href="services.html"><i class="bi bi-chevron-right me-1"></i>Khám y tế tổng quát</a></li>
+            <li><a href="services.html"><i class="bi bi-chevron-right me-1"></i>Cấp cứu 24/7</a></li>
+            <li><a href="services.html"><i class="bi bi-chevron-right me-1"></i>Spa Cắt Tỉa & Tạo Kiểu</a></li>
+            <li><a href="services.html"><i class="bi bi-chevron-right me-1"></i>Khách Sạn Thú Cưng VIP</a></li>
+            <li><a href="services.html"><i class="bi bi-chevron-right me-1"></i>Vận Chuyển Đưa Đón Tận Nhà</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h5 class="footer-heading">Thông Tin Liên Hệ</h5>
+          <ul class="footer-links">
+            <li><i class="bi bi-geo-alt-fill text-teal me-2"></i>123 Ba Tháng Hai, Q.10, TP.HCM</li>
+            <li><i class="bi bi-telephone-fill text-teal me-2"></i>Hotline: 1900 1234 - 0901 234 567</li>
+            <li><i class="bi bi-envelope-fill text-teal me-2"></i>Email: contact@petcare.vn</li>
+            <li><i class="bi bi-clock-fill text-teal me-2"></i>Mở cửa: 08:00 - 20:00 (Cấp cứu 24/7)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="mb-0">&copy; 2026 PetCare Website - Hệ Thống Quản Lý Và Chăm Sóc Thú Cưng. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../JS/storage.js"></script>
+  <script src="../JS/auth.js"></script>
+  <script src="../JS/main.js"></script>
+  <script src="../JS/navbar.js"></script>
+  <script src="../JS/slider.js"></script>
+  <script src="../JS/search.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Render 4 featured services
+      const featuredBox = document.getElementById('homeFeaturedServices');
+      if (featuredBox) {
+        const services = StorageModule.getData(STORAGE_KEYS.SERVICES).slice(0, 4);
+        featuredBox.innerHTML = services.map(s => `
+          <div class="col-lg-3 col-md-6">
+            <div class="pet-card">
+              <img src="${s.image}" class="pet-card-img" alt="${s.name}">
+              <div class="pet-card-body p-3 d-flex flex-column">
+                <h6 class="font-weight-bold mb-2">${s.name}</h6>
+                <p class="text-muted small flex-fill">${s.description}</p>
+                <div class="d-flex justify-content-between align-items-center my-2">
+                  <span class="service-price-tag font-weight-bold" style="color:var(--accent-color);">${MainModule.formatCurrency(s.price)}</span>
+                </div>
+                <div class="d-flex gap-2 mt-2">
+                  <a href="services.html" class="btn btn-outline-petcare btn-sm flex-fill">Xem Chi Tiết</a>
+                  <a href="appointments.html?service_id=${s.id}" class="btn btn-petcare btn-sm">Đặt Lịch</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Render 6 news articles
+      const newsBox = document.getElementById('homeNewsContainer');
+      if (newsBox) {
+        const news = StorageModule.getData(STORAGE_KEYS.NEWS).slice(0, 6);
+        newsBox.innerHTML = news.map(n => `
+          <div class="col-lg-4 col-md-6">
+            <div class="news-card">
+              <img src="${n.image}" class="news-card-img" alt="${n.title}">
+              <div class="p-3 d-flex flex-column flex-fill">
+                <div class="news-meta mb-2">
+                  <span><i class="bi bi-folder2-open me-1"></i>${n.category}</span>
+                  <span><i class="bi bi-calendar3 me-1"></i>${MainModule.formatDate(n.created_at)}</span>
+                </div>
+                <h6 class="font-weight-bold mb-2 flex-fill">${n.title}</h6>
+                <p class="text-muted small">${n.summary}</p>
+                <a href="../TinTuc/chi-tiet-tin.html?id=${n.id}" class="btn btn-outline-petcare btn-sm mt-auto align-self-start">Đọc Bài Viết</a>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Render customer testimonials
+      const testBox = document.getElementById('homeTestimonialsContainer');
+      if (testBox) {
+        const reviews = StorageModule.getData(STORAGE_KEYS.REVIEWS).slice(0, 3);
+        testBox.innerHTML = reviews.map((r, i) => `
+          <div class="carousel-item ${i === 0 ? 'active' : ''}">
+            <div class="row justify-content-center">
+              <div class="col-lg-8 text-center">
+                <div class="p-4 bg-light rounded-4 shadow-sm">
+                  <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=120&q=80" class="rounded-circle mb-3" width="70" height="70">
+                  <div class="text-warning mb-2 fs-5">${'★'.repeat(r.rating)}</div>
+                  <p class="fs-5 fst-italic mb-3 text-dark">"${r.content}"</p>
+                  <h6 class="font-weight-bold mb-0">${r.user_name || 'Khách Hàng PetCare'}</h6>
+                </div>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+    });
+  </script>
+</body>
+</html>

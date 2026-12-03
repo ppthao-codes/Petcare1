@@ -1,0 +1,109 @@
+/* ============================================================
+   PETCARE ADMIN DASHBOARD REDESIGN
+   Dark Metallic Sidebar, Glowing Metric Cards, Tables
+   ============================================================ */
+
+.admin-wrapper {
+  display: flex;
+  min-height: calc(100vh - 80px);
+  background-color: #f1f5f9;
+}
+
+.admin-sidebar {
+  width: 270px;
+  background: linear-gradient(180deg, #0f172a 0%, #090d16 100%);
+  color: #94a3b8;
+  padding: 2rem 1.25rem;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-sidebar-brand {
+  font-family: var(--font-heading);
+  color: #ffffff;
+  font-size: 1.3rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid #1e293b;
+  margin-bottom: 1.75rem;
+  letter-spacing: -0.02em;
+}
+
+.admin-nav-item {
+  font-family: var(--font-heading);
+  color: #94a3b8;
+  padding: 0.85rem 1.1rem;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: var(--transition);
+  margin-bottom: 0.4rem;
+  cursor: pointer;
+}
+
+.admin-nav-item:hover,
+.admin-nav-item.active {
+  background: var(--primary-color);
+  color: #ffffff;
+  transform: translateX(4px);
+  box-shadow: 0 4px 15px rgba(20, 184, 166, 0.3);
+}
+
+.admin-content {
+  flex: 1;
+  padding: 2.5rem;
+  overflow-x: hidden;
+}
+
+.stat-card {
+  background: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  gap: 1.35rem;
+  transition: var(--transition);
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.stat-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius-md);
+  background: var(--primary-light);
+  color: var(--primary-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.85rem;
+  flex-shrink: 0;
+}
+
+.stat-number {
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--dark-color);
+  line-height: 1.1;
+}
+
+.stat-label {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  font-weight: 500;
+  margin-top: 0.2rem;
+}

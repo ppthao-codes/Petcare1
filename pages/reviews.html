@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đánh Giá & Feedback Khách Hàng - PetCare System</title>
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../CSS/style.css">
+  <link rel="stylesheet" href="../CSS/navbar.css">
+  <link rel="stylesheet" href="../CSS/footer.css">
+  <link rel="stylesheet" href="../CSS/mobile.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-petcare">
+    <div class="container">
+      <a class="navbar-brand-petcare" href="index.html">
+        <i class="bi bi-heart-pulse-fill text-teal"></i>
+        <span>PETCARE</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#petcareNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="petcareNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link nav-link-petcare" href="index.html">Trang chủ</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-petcare" href="../GioiThieu/gioi-thieu.html">Giới thiệu</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-petcare" href="services.html">Dịch vụ</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-petcare" href="appointments.html">Đặt lịch</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-petcare" href="pets.html">Thú cưng</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-petcare" href="shop.html">Cửa hàng</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-petcare" href="../TinTuc/tin-tuc.html">Tin tức</a></li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-3">
+          <a href="#" id="globalSearchBtn" class="nav-icon-btn"><i class="bi bi-search"></i></a>
+          <a href="cart.html" class="nav-icon-btn"><i class="bi bi-cart3"></i><span class="badge-cart-count">0</span></a>
+          <div id="navbarUserContainer"></div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- BREADCRUMB -->
+  <div class="petcare-breadcrumb">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html">Trang chủ</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Đánh Giá & Feedback</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <main class="container py-4">
+    <div class="row g-4 mb-5">
+      <!-- SUBMIT REVIEW FORM -->
+      <div class="col-lg-5">
+        <div class="card border-0 shadow-sm p-4" style="border-radius: 16px;">
+          <h4 class="font-weight-bold mb-1 text-teal"><i class="bi bi-chat-left-heart-fill me-2"></i>Gửi Đánh Giá Của Bạn</h4>
+          <p class="text-muted small mb-4">Chia sẻ trải nghiệm của bạn khi sử dụng dịch vụ tại PetCare</p>
+
+          <form id="addReviewForm" novalidate>
+            <div class="mb-3">
+              <label for="reviewServiceSelect" class="form-label font-weight-bold small">Chọn Dịch Vụ Đã Sử Dụng</label>
+              <select id="reviewServiceSelect" class="form-select">
+                <option value="">-- Dịch vụ chung --</option>
+                <option value="1">Khám Tổng Quát Định Kỳ</option>
+                <option value="5">Combo Spa Cắt Tỉa & Tạo Kiểu</option>
+                <option value="9">Lưu Trú Khách Sạn Thú Cưng VIP</option>
+                <option value="11">Vận Chuyển Đưa Đón Tại Nhà</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label font-weight-bold small d-block">Đánh Giá Số Sao (*)</label>
+              <div id="starRatingPicker" class="d-flex gap-2">
+                <i class="bi bi-star-fill text-warning fs-4 cursor-pointer" data-rating="1"></i>
+                <i class="bi bi-star-fill text-warning fs-4 cursor-pointer" data-rating="2"></i>
+                <i class="bi bi-star-fill text-warning fs-4 cursor-pointer" data-rating="3"></i>
+                <i class="bi bi-star-fill text-warning fs-4 cursor-pointer" data-rating="4"></i>
+                <i class="bi bi-star-fill text-warning fs-4 cursor-pointer" data-rating="5"></i>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="reviewContent" class="form-label font-weight-bold small">Nội Dung Đánh Giá (*)</label>
+              <textarea id="reviewContent" class="form-control" rows="4" placeholder="Nhập nhận xét của bạn về bác sĩ, thái độ phục vụ hay cơ sở vật chất..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-petcare w-100 py-2"><i class="bi bi-send-fill me-1"></i>Gửi Đánh Giá Ngay</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- REVIEWS DISPLAY LIST -->
+      <div class="col-lg-7">
+        <h4 class="font-weight-bold mb-3"><i class="bi bi-star-fill text-warning me-2"></i>Đánh Giá Từ Khách Hàng khác</h4>
+        <div class="row" id="reviewsGridContainer">
+          <!-- Rendered dynamically by JS/reviews.js -->
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer-petcare">
+    <div class="container text-center">
+      <p class="mb-0">&copy; 2026 PetCare System. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../JS/storage.js"></script>
+  <script src="../JS/auth.js"></script>
+  <script src="../JS/main.js"></script>
+  <script src="../JS/navbar.js"></script>
+  <script src="../JS/reviews.js"></script>
+  <script src="../JS/search.js"></script>
+</body>
+</html>

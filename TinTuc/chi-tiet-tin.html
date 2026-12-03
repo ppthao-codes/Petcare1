@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi Tiết Bài Viết - PetCare System</title>
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../CSS/style.css">
+  <link rel="stylesheet" href="../CSS/navbar.css">
+  <link rel="stylesheet" href="../CSS/footer.css">
+  <link rel="stylesheet" href="../CSS/tintuc.css">
+  <link rel="stylesheet" href="../CSS/mobile.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-petcare">
+    <div class="container">
+      <a class="navbar-brand-petcare" href="../pages/index.html">
+        <i class="bi bi-heart-pulse-fill text-teal"></i>
+        <span>PETCARE</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#petcareNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="petcareNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link nav-link-petcare" href="../pages/index.html">Trang chủ</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-petcare" href="../GioiThieu/gioi-thieu.html">Giới thiệu</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-petcare" href="../pages/services.html">Dịch vụ</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-petcare" href="../pages/appointments.html">Đặt lịch</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-petcare" href="../pages/pets.html">Thú cưng</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-petcare" href="../pages/shop.html">Cửa hàng</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-petcare active" href="tin-tuc.html">Tin tức</a></li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-3">
+          <a href="#" id="globalSearchBtn" class="nav-icon-btn"><i class="bi bi-search"></i></a>
+          <a href="../pages/cart.html" class="nav-icon-btn"><i class="bi bi-cart3"></i><span class="badge-cart-count">0</span></a>
+          <div id="navbarUserContainer"></div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- BREADCRUMB -->
+  <div class="petcare-breadcrumb">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="../pages/index.html">Trang chủ</a></li>
+          <li class="breadcrumb-item"><a href="tin-tuc.html">Tin tức</a></li>
+          <li class="breadcrumb-item active" id="breadcrumbNewsTitle" aria-current="page">Chi tiết</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <main class="container py-4" style="max-width: 900px;">
+    <article class="bg-white p-4 rounded-4 shadow-sm" id="newsArticleContent">
+      <!-- Rendered dynamically -->
+    </article>
+  </main>
+
+  <footer class="footer-petcare">
+    <div class="container text-center">
+      <p class="mb-0">&copy; 2026 PetCare System. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../JS/storage.js"></script>
+  <script src="../JS/auth.js"></script>
+  <script src="../JS/main.js"></script>
+  <script src="../JS/navbar.js"></script>
+  <script src="../JS/search.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const articleId = parseInt(urlParams.get('id')) || 1;
+
+      const newsList = StorageModule.getData(STORAGE_KEYS.NEWS);
+      const article = newsList.find(n => n.id === articleId) || newsList[0];
+
+      if (article) {
+        document.getElementById('breadcrumbNewsTitle').textContent = article.title;
+        document.getElementById('newsArticleContent').innerHTML = `
+          <span class="badge badge-petcare mb-2">${article.category}</span>
+          <h1 class="display-6 font-weight-bold mb-3">${article.title}</h1>
+          
+          <div class="d-flex align-items-center gap-4 text-muted small border-bottom pb-3 mb-4">
+            <span><i class="bi bi-person-circle text-teal me-1"></i>Tác giả: <strong>${article.author}</strong></span>
+            <span><i class="bi bi-calendar3 me-1"></i>Ngày đăng: ${MainModule.formatDate(article.created_at)}</span>
+          </div>
+
+          <img src="${article.image}" class="img-fluid rounded-4 mb-4" style="width: 100%; max-height: 450px; object-fit: cover;" alt="${article.title}">
+
+          <div class="lead font-weight-bold text-dark mb-4">${article.summary}</div>
+
+          <div class="article-body fs-5 text-dark" style="line-height: 1.8;">
+            <p>${article.content}</p>
+            <p>Để biết thêm thông tin tư vấn và đặt lịch khám cho bé cưng, quý khách có thể liên hệ trực tiếp qua Hotline <strong>1900 1234</strong> hoặc sử dụng chức năng <strong><a href="../pages/appointments.html" class="text-teal font-weight-bold">Đặt Lịch Trực Tuyến</a></strong> trên hệ thống PetCare.</p>
+          </div>
+        `;
+      }
+    });
+  </script>
+</body>
+</html>

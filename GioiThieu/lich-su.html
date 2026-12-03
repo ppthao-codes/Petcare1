@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lịch Sử Hình Thành PetCare Timeline</title>
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../CSS/style.css">
+  <link rel="stylesheet" href="../CSS/navbar.css">
+  <link rel="stylesheet" href="../CSS/footer.css">
+  <link rel="stylesheet" href="../CSS/tintuc.css">
+  <link rel="stylesheet" href="../CSS/mobile.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-petcare">
+    <div class="container">
+      <a class="navbar-brand-petcare" href="../pages/index.html">
+        <i class="bi bi-heart-pulse-fill text-teal"></i>
+        <span>PETCARE</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#petcareNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="petcareNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link nav-link-petcare" href="../pages/index.html">Trang chủ</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-petcare active" href="gioi-thieu.html">Giới thiệu</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-petcare" href="../pages/services.html">Dịch vụ</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-petcare" href="../pages/appointments.html">Đặt lịch</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-petcare" href="../pages/pets.html">Thú cưng</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-petcare" href="../pages/shop.html">Cửa hàng</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-petcare" href="../TinTuc/tin-tuc.html">Tin tức</a></li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-3">
+          <a href="#" id="globalSearchBtn" class="nav-icon-btn"><i class="bi bi-search"></i></a>
+          <a href="../pages/cart.html" class="nav-icon-btn"><i class="bi bi-cart3"></i><span class="badge-cart-count">0</span></a>
+          <div id="navbarUserContainer"></div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- BREADCRUMB -->
+  <div class="petcare-breadcrumb">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="../pages/index.html">Trang chủ</a></li>
+          <li class="breadcrumb-item"><a href="gioi-thieu.html">Giới thiệu</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Lịch Sử Hình Thành</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <main class="container py-4" style="max-width: 850px;">
+    <div class="text-center mb-5">
+      <h2 class="display-6 font-weight-bold">Lịch Sử Hình Thành & Phát Triển</h2>
+      <p class="text-muted">Hành trình 6 năm xây dựng hệ sinh thái dịch vụ chăm sóc thú cưng uy tín</p>
+    </div>
+
+    <!-- TIMELINE CONTAINER -->
+    <div class="timeline">
+      <div class="timeline-item">
+        <span class="timeline-year">2020</span>
+        <h4 class="font-weight-bold mt-1">Khởi Đầu Đam Mê</h4>
+        <p class="text-muted">Thành lập phòng khám thú y đầu tiên tại Quận 10, TP.HCM với đội ngũ 3 bác sĩ trẻ nhiệt huyết và trang thiết bị khám lâm sàng cơ bản.</p>
+      </div>
+
+      <div class="timeline-item">
+        <span class="timeline-year">2022</span>
+        <h4 class="font-weight-bold mt-1">Mở Rộng Dịch Vụ Spa & Khách Sạn</h4>
+        <p class="text-muted">Đưa vào hoạt động trung tâm Spa Grooming tạo kiểu lông nghệ thuật và dịch vụ Lưu trú khách sạn thú cưng VIP máy lạnh 24/7.</p>
+      </div>
+
+      <div class="timeline-item">
+        <span class="timeline-year">2024</span>
+        <h4 class="font-weight-bold mt-1">Phát Triển Hệ Thống Vận Chuyển Tại Nhà</h4>
+        <p class="text-muted">Ra mắt đội xe chuyên dụng đưa đón thú cưng tận nhà, hỗ trợ tái khám, xuất nhập cảnh và vận chuyển liên tỉnh trong nước.</p>
+      </div>
+
+      <div class="timeline-item">
+        <span class="timeline-year">2026</span>
+        <h4 class="font-weight-bold mt-1">PetCare Website Platform</h4>
+        <p class="text-muted">Hoàn thiện nền tảng PetCare Website quản lý hồ sơ bệnh án, lịch tiêm phòng, bán hàng trực tuyến và đặt lịch hẹn 24/7 cho khách hàng.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer-petcare">
+    <div class="container text-center">
+      <p class="mb-0">&copy; 2026 PetCare System. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../JS/storage.js"></script>
+  <script src="../JS/auth.js"></script>
+  <script src="../JS/main.js"></script>
+  <script src="../JS/navbar.js"></script>
+  <script src="../JS/search.js"></script>
+</body>
+</html>

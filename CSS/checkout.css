@@ -1,0 +1,65 @@
+/* ============================================================
+   PETCARE CHECKOUT REDESIGN
+   Interactive Payment Cards, QR Code Display, Order Summary Box
+   ============================================================ */
+
+.payment-method-card {
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.35rem 1.5rem;
+  cursor: pointer;
+  transition: var(--transition);
+  background: #ffffff;
+  margin-bottom: 1rem;
+}
+
+.payment-method-card.active,
+.payment-method-card:hover {
+  border-color: var(--primary-color);
+  background: var(--primary-ultra-light);
+  box-shadow: 0 6px 20px rgba(20, 184, 166, 0.12);
+  transform: translateY(-2px);
+}
+
+.checkout-summary-card {
+  background: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-md);
+  position: relative;
+}
+
+.checkout-summary-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.qr-demo-box {
+  background: #ffffff;
+  border: 2px dashed var(--primary-color);
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  animation: fadeIn 0.4s ease;
+}
+
+.qr-demo-img {
+  max-width: 200px;
+  margin: 1.25rem auto;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  border: 4px solid #ffffff;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
